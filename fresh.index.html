@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.Manohar Kumar | AI & Frontend Developer</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #0d6efd;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--primary-color);
+            padding-top: 76px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        .profile-img-container {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 6px solid white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+            margin: 0 auto;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top; 
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Timeline & Cards */
+        .edu-card {
+            border-left: 4px solid var(--accent-color);
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        .edu-card:hover {
+            transform: translateX(10px);
+        }
+
+        .skill-tag {
+            background-color: #e9ecef;
+            color: #212529;
+            padding: 8px 16px;
+            border-radius: 50px;
+            margin: 5px;
+            display: inline-block;
+            font-weight: 600;
+            border: 1px solid #dee2e6;
+        }
+
+        .skill-tag.highlight {
+            background-color: #cfe2ff;
+            color: #084298;
+            border-color: #b6d4fe;
+        }
+
+        /* Project Cards */
+        .project-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-img-wrapper {
+            height: 240px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover .project-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        /* Hobbies Section */
+        .hobby-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+        
+        .hobby-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hobby-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .hobby-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+            color: white;
+        }
+
+        /* Cert List */
+        .cert-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: start;
+        }
+        .cert-list i {
+            color: #198754;
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light">
+        <div class="container">
+            <a class="navbar-brand text-primary" href="#">A.Manohar Kumar</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#hobbies">Hobbies</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-primary text-white px-3 ms-2" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center flex-column-reverse flex-lg-row">
+                <div class="col-lg-7 mt-5 mt-lg-0 reveal">
+                    <span class="badge bg-primary mb-2">Final Year AI & ML Student</span>
+                    <h1 class="display-4 fw-bold mb-3">Hi, I'm A.Manohar Kumar</h1>
+                    <p class="lead text-secondary mb-4">
+                        A passionate <strong>Frontend Developer</strong> & <strong>AI/ML Enthusiast</strong>. 
+                        I build real-world web applications and scalable systems using Python and Modern Web Tech.
+                    </p>
+                    <div class="d-flex gap-3">
+                        <a href="#projects" class="btn btn-primary btn-lg">View My Work</a>
+                        <a href="#contact" class="btn btn-outline-dark btn-lg">Hire Me</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 text-center reveal">
+                    <div class="profile-img-container">
+                        <img src="https://res.cloudinary.com/dpmlhclil/image/upload/v1769574308/ManoharPassPhoto_wmssfj.jpg" alt="Manohar Kumar">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-md-6 reveal">
+                    <h3 class="fw-bold mb-4"><i class="fas fa-graduation-cap text-primary me-2"></i>Education</h3>
+                    
+                    <div class="edu-card">
+                        <h5 class="fw-bold">B.Tech in AI & ML</h5>
+                        <p class="mb-1 text-muted">GPCET (Final Year)</p>
+                        <span class="badge bg-success">Score: 75%</span>
+                    </div>
+
+                    <div class="edu-card">
+                        <h5 class="fw-bold">Intermediate (MPC)</h5>
+                        <p class="mb-1 text-muted">Deeksha Junior College</p>
+                        <span class="badge bg-success">Score: 75%</span>
+                    </div>
+
+                    <div class="edu-card">
+                        <h5 class="fw-bold">Secondary Education (SSC)</h5>
+                        <p class="mb-1 text-muted">ZPHS Govt School</p>
+                        <span class="badge bg-success">Score: 95%</span>
+                    </div>
+                </div>
+
+                <div class="col-md-6 reveal">
+                    <h3 class="fw-bold mb-4"><i class="fas fa-certificate text-primary me-2"></i>Certifications</h3>
+                    <div class="bg-white p-4 rounded shadow-sm border">
+                        <ul class="list-unstyled cert-list mb-0">
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>Certified System Administrator</strong><br>
+                                    <small class="text-muted">ServiceNow</small>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>Certified Application Developer</strong><br>
+                                    <small class="text-muted">ServiceNow</small>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>MongoDB Database Admin Path</strong><br>
+                                    <small class="text-muted">MongoDB</small>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>LinguaSkills Certification</strong><br>
+                                    <small class="text-muted">Cambridge University</small>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-5 bg-light">
+        <div class="container text-center reveal">
+            <h2 class="fw-bold mb-5">Technical Expertise</h2>
+            <div class="col-lg-8 mx-auto">
+                <div class="mb-4">
+                    <h5 class="text-muted mb-3">Core & AI</h5>
+                    <span class="skill-tag highlight">Python</span>
+                    <span class="skill-tag highlight">AI & Machine Learning</span>
+                    <span class="skill-tag">C / C++</span>
+                    <span class="skill-tag">Data Structures</span>
+                </div>
+                <div>
+                    <h5 class="text-muted mb-3">Web Development</h5>
+                    <span class="skill-tag">HTML5 / CSS3</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">Bootstrap 5</span>
+                    <span class="skill-tag">React (Basics)</span>
+                    <span class="skill-tag">MongoDB</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <h2 class="fw-bold">My Projects</h2>
+                <p class="text-muted">Real-world applications.</p>
+                
+                <div class="alert alert-info d-inline-block px-4">
+                    <i class="fas fa-info-circle me-2"></i>
+                    Kindly reach out to me to view the live deployment links of these projects. I would be happy to share them upon request.
+                </div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-md-6 reveal">
+                    <div class="project-card bg-white border h-100">
+                        <div class="project-img-wrapper">
+                            <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-3 z-3">
+                                <i class="fas fa-star me-1"></i> Featured
+                            </span>
+                            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fashion Design Project">
+                        </div>
+                        <div class="p-4 d-flex flex-column">
+                            <h4 class="fw-bold">Fashion / Design Website</h4>
+                            <p class="text-muted">
+                                A modern fashion e-commerce interface. Features a trendy design layout, product gallery, and responsive styling for a premium user experience.
+                            </p>
+                            <div class="mb-3">
+                                <span class="badge bg-light text-dark border">UI/UX Design</span>
+                                <span class="badge bg-light text-dark border">CSS Animations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 reveal">
+                    <div class="project-card bg-white border h-100">
+                        <div class="project-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="LeadEndocare Project">
+                        </div>
+                        <div class="p-4 d-flex flex-column">
+                            <h4 class="fw-bold">LeadEndocare (Live Website)</h4>
+                            <p class="text-muted">
+                                A fully responsive website for a medical supplier. Built to showcase medical products and healthcare services. This is a real-world live project.
+                            </p>
+                            <div class="mb-3">
+                                <span class="badge bg-light text-dark border">Frontend Dev</span>
+                                <span class="badge bg-light text-dark border">Client Project</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="hobbies" class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <h2 class="fw-bold">Hobbies & Interests</h2>
+                <p class="text-muted">What I love doing when I'm not studying.</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4 reveal">
+                    <div class="hobby-item">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Coding">
+                        <div class="hobby-overlay">
+                            <h5 class="fw-bold"><i class="fas fa-code me-2"></i>Competitive Coding</h5>
+                            <p class="small mb-0">Solving logic puzzles in C++ & Python.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 reveal">
+                    <div class="hobby-item">
+                        <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sports">
+                        <div class="hobby-overlay">
+                            <h5 class="fw-bold"><i class="fas fa-running me-2"></i>Sports & Fitness</h5>
+                            <p class="small mb-0">Active lifestyle and team sports.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 reveal">
+                    <div class="hobby-item">
+                        <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Gaming">
+                        <div class="hobby-overlay">
+                            <h5 class="fw-bold"><i class="fas fa-gamepad me-2"></i>Gaming & Tech</h5>
+                            <p class="small mb-0">Exploring new tech and strategy games.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5 bg-dark text-white text-center">
+        <div class="container reveal">
+            <h2 class="fw-bold mb-3">Let's Work Together</h2>
+            <p class="mb-4 opacity-75">Open to opportunities in Frontend Development and AI/ML.</p>
+            
+            <div class="d-flex flex-column align-items-center gap-3">
+                <a href="mailto:manohar@example.com" class="btn btn-primary btn-lg px-5">Contact Me by Email</a>
+                
+                <div class="mt-2">
+                    <i class="fas fa-phone-alt me-2"></i> 
+                    <span class="fs-5 fw-bold">9848946249</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-3 text-center bg-white border-top">
+        <small class="text-muted">&copy; 2024 A.Manohar Kumar. Built with Bootstrap.</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
